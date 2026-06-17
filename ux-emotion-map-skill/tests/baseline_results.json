@@ -1,0 +1,10 @@
+{
+  "schema_version": "ux-emotion-baseline-v1",
+  "baseline": "manual_review_without_skill",
+  "description": "人工完整回看视频、记录阶段情绪线索、整理图表和报告。",
+  "comparison_dimensions": {
+    "efficiency": "Skill 自动生成 CSV、图表、统计摘要和报告草稿，人工主要负责阶段解释。",
+    "consistency": "Skill 保留 CSV 和 JSON，便于复核同一输入的重复结果。",
+    "experience": "Gradio 二段式流程把 AI 分析和人工修正拆开，适合终期演示。"
+  }
+}

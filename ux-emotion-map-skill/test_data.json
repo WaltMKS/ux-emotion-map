@@ -1,0 +1,48 @@
+{
+  "schema_version": "ux-emotion-test-data-v1",
+  "default_demo_dataset": {
+    "video_selected_in_ui": "sample_data/final_demo_dataset/demo_video.mp4",
+    "audio_selected_in_ui_optional": "sample_data/final_demo_dataset/demo_audio.mp3",
+    "stage_segments_typed_in_ui": true,
+    "no_preloaded_inputs": true
+  },
+  "manual_test_cases": [
+    {
+      "id": "final_full_flow",
+      "description": "终期演示完整流程：界面选择视频、可选音频、界面填写阶段分段、统计摘要、人工备注、LLM 洞察报告。",
+      "expected_outputs": [
+        "visual_emotion.csv",
+        "audio_va.csv or visual-only fallback",
+        "experience_map.csv",
+        "statistics_summary.json",
+        "statistics_summary.md",
+        "insight_report.md"
+      ]
+    },
+    {
+      "id": "video_without_audio_file",
+      "description": "界面只选择视频，不选择音频，并勾选从视频提取音频。",
+      "expected_behavior": "不使用中期旧音频；主流程不崩溃。"
+    },
+    {
+      "id": "missing_api_key",
+      "description": "不配置 OPENAI_API_KEY，点击生成洞察报告。",
+      "expected_behavior": "生成本地 fallback 报告，并提示配置 .env。"
+    },
+    {
+      "id": "researcher_note_feedback",
+      "description": "在 researcher_note 列输入人工观察备注后生成洞察报告。",
+      "expected_behavior": "statistics_summary.json 和 insight_report.md 保留并引用人工备注。"
+    },
+    {
+      "id": "invalid_stage_text",
+      "description": "阶段分段格式错误或为空。",
+      "expected_behavior": "系统使用默认时间窗口聚合，并生成可读结果。"
+    },
+    {
+      "id": "missing_video",
+      "description": "没有在界面中选择视频就点击运行分析。",
+      "expected_behavior": "界面提示先选择可用的视频文件。"
+    }
+  ]
+}

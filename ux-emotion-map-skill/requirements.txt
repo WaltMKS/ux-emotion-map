@@ -1,0 +1,14 @@
+gradio>=4.44
+opencv-python
+onnxruntime
+facenet-pytorch
+torch
+torchvision
+transformers==4.46.3
+huggingface-hub>=0.36.0
+librosa>=0.10
+soundfile>=0.13
+scipy>=1.10
+matplotlib
+pandas
+numpy

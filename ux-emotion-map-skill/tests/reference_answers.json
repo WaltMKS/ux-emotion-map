@@ -1,0 +1,19 @@
+{
+  "schema_version": "ux-emotion-reference-v1",
+  "automated_checks": {
+    "experience_map_min_rows": 2,
+    "required_experience_columns": [
+      "time_start_s",
+      "time_end_s",
+      "stage_label",
+      "experience_tone",
+      "review_note"
+    ],
+    "required_statistics_files": [
+      "statistics_summary.json",
+      "statistics_summary.md",
+      "experience_map_reviewed.csv"
+    ],
+    "missing_api_key_expected_status": "missing_api_key"
+  }
+}
